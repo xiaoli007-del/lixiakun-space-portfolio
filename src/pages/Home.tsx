@@ -14,7 +14,7 @@ import {
 
 const StarfieldScene = lazy(() => import('../components/space/StarfieldScene'));
 
-const A = '/space-assets/';
+const A = `${import.meta.env.BASE_URL}space-assets/`;
 
 const assets = {
   alien: `${A}alien-assistant-cut.png`,
