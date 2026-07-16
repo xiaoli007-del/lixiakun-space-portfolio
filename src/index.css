@@ -4911,6 +4911,493 @@ html {
   }
 }
 
+/* Mobile mission control: a readable touch layout without changing desktop composition */
+@media (max-width: 860px) {
+  html,
+  body,
+  #root,
+  .portfolio-universe {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .portfolio-universe {
+    background: #f7f7f3;
+  }
+
+  .space-page,
+  .internship-page,
+  .campus-page {
+    min-height: 100svh;
+    height: auto;
+    padding: 76px 18px 92px;
+    overflow: hidden;
+    background: #f7f7f3;
+  }
+
+  .space-page::before {
+    inset: 0;
+    border-radius: 0;
+    background:
+      radial-gradient(circle at 14% 28%, rgba(5, 5, 5, 0.12) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 78% 20%, rgba(5, 5, 5, 0.09) 0 1px, transparent 1.5px);
+    background-size: 150px 150px, 210px 210px;
+    box-shadow: none;
+    opacity: 0.38;
+  }
+
+  .screen-bezel,
+  .hud-scan,
+  .side-rail,
+  .status-bar,
+  .top-menu,
+  .work-cta {
+    display: none !important;
+  }
+
+  .portfolio-topbar {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    right: 16px;
+    z-index: 70;
+    display: flex;
+    min-height: 46px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    backdrop-filter: none;
+  }
+
+  .brand-lockup {
+    gap: 7px;
+  }
+
+  .brand-planet {
+    width: 43px;
+    transform: scale(0.82);
+    transform-origin: left center;
+  }
+
+  .brand-lockup strong {
+    font-size: 12px;
+  }
+
+  .page-content,
+  .hero-page .page-content,
+  .space-page:not(.hero-page) .page-content {
+    min-height: 0;
+  }
+
+  .mobile-jump {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    gap: 5px;
+    padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+    border: 0;
+    border-top: 1px solid rgba(5, 5, 5, 0.16);
+    border-radius: 0;
+    background: rgba(247, 247, 243, 0.94);
+    backdrop-filter: blur(16px);
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .mobile-jump::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-jump a {
+    min-width: 70px;
+    padding: 8px 10px;
+    border: 1px solid rgba(5, 5, 5, 0.13);
+    border-radius: 3px;
+    text-align: center;
+    font-size: 11px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .mobile-jump a.is-active {
+    border-color: #050505;
+  }
+
+  .section-intro,
+  .space-page:not(.hero-page) .section-intro,
+  .profile-page .section-intro,
+  .education-page .section-intro,
+  .internship-page .section-intro,
+  .campus-page .section-intro {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    z-index: 20;
+    width: 100%;
+    max-width: 100%;
+    padding: 20px 0 8px;
+  }
+
+  .space-page:not(.hero-page) .section-intro .eyebrow,
+  .section-intro .eyebrow {
+    font-size: 18px;
+    line-height: 1;
+    letter-spacing: 0;
+  }
+
+  .space-page:not(.hero-page) .section-intro h2,
+  .section-intro h2 {
+    max-width: 100%;
+    font-size: clamp(42px, 13vw, 58px);
+    line-height: 0.95;
+    letter-spacing: 0;
+    overflow-wrap: normal;
+    word-break: keep-all;
+  }
+
+  .space-page:not(.hero-page) .section-intro h3,
+  .section-intro h3 {
+    margin-top: 10px;
+    font-size: 21px;
+    line-height: 1.2;
+  }
+
+  .section-intro .dots,
+  .space-page:not(.hero-page) .section-intro .dots {
+    margin: 10px 0;
+  }
+
+  .copy-line,
+  .space-page:not(.hero-page) .copy-line {
+    max-width: 100%;
+    margin: 4px 0;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  /* Home stays a single cinematic viewport on phones. */
+  .hero-page {
+    min-height: 100svh;
+    height: 100svh;
+    padding: 68px 18px 72px;
+  }
+
+  .hero-title-block {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    top: 88px;
+    z-index: 24;
+    width: auto;
+    padding: 0;
+  }
+
+  .hero-title-block h1 {
+    width: 100%;
+    max-width: 370px;
+    font-size: clamp(39px, 12.2vw, 54px);
+    line-height: 0.82;
+    letter-spacing: -0.045em;
+    text-shadow: 1px 1px 0 #050505, 4px 4px 0 #050505;
+  }
+
+  .hero-copy {
+    width: min(100%, 360px);
+    max-width: none;
+    margin: 22px 0 0;
+    padding-left: 12px;
+    border-left: 1px solid rgba(5, 5, 5, 0.35);
+  }
+
+  .hero-copy b {
+    margin-bottom: 8px;
+    font-size: 15px;
+  }
+
+  .hero-copy p {
+    margin: 4px 0;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .hero-copy a {
+    gap: 10px;
+    margin-top: 11px;
+    font-size: 14px;
+  }
+
+  .hero-copy a span {
+    width: 34px;
+    height: 34px;
+  }
+
+  .design-chip,
+  .hero-planet-left,
+  .hero-satellite,
+  .hero-ufo {
+    display: none !important;
+  }
+
+  .hero-moon-left,
+  .hero-moon-right {
+    display: block;
+    bottom: -1%;
+    z-index: 2;
+    width: 62%;
+    opacity: 0.82;
+  }
+
+  .hero-moon-left {
+    left: -24%;
+  }
+
+  .hero-moon-right {
+    right: -25%;
+  }
+
+  .hero-page .alien-assistant,
+  .alien-assistant {
+    position: absolute;
+    left: 13px;
+    right: auto;
+    top: auto;
+    bottom: 80px;
+    z-index: 31;
+    display: block;
+    width: 112px;
+    height: auto;
+    margin: 0;
+  }
+
+  .alien-glow {
+    display: none;
+  }
+
+  .alien-tip {
+    display: none;
+  }
+
+  .alien-chat,
+  .hero-page .alien-chat {
+    left: 0;
+    bottom: 96%;
+    width: min(280px, calc(100vw - 30px));
+    padding: 14px;
+  }
+
+  .hero-astronaut-zone {
+    position: absolute;
+    left: auto;
+    right: -20px;
+    top: auto;
+    bottom: 68px;
+    z-index: 15;
+    display: block;
+    width: 222px;
+    height: 292px;
+    margin: 0;
+  }
+
+  .identity-card {
+    right: 18px;
+    bottom: 75px;
+    width: 208px;
+  }
+
+  /* Information pages use compact grids instead of desktop absolute coordinates. */
+  .profile-page .profile-astronaut,
+  .skills-astronaut,
+  .trophy-astronaut,
+  .internship-astronaut,
+  .campus-astronaut,
+  .works-astronaut {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    display: block;
+    width: min(72vw, 300px);
+    height: 280px;
+    margin: 10px auto 0;
+    object-fit: contain;
+  }
+
+  .profile-saturn,
+  .profile-satellite,
+  .profile-moon,
+  .awards-moon,
+  .skills-ufo-top,
+  .campus-bg,
+  .cockpit-bg,
+  .works-ufo-cow,
+  .education-orbit-line {
+    display: none !important;
+  }
+
+  .profile-page .profile-cards,
+  .profile-cards,
+  .skill-cards {
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 12px;
+  }
+
+  .profile-page .profile-card,
+  .profile-page .pc-1,
+  .profile-page .pc-2,
+  .profile-page .pc-3,
+  .profile-page .pc-4,
+  .profile-page .pc-5,
+  .profile-page .pc-6,
+  .profile-page .pc-7,
+  .profile-card,
+  .skill-card {
+    position: relative;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    min-width: 0;
+    min-height: 106px;
+    margin: 0;
+    padding: 20px 10px 13px 44px;
+  }
+
+  .profile-page .profile-card b,
+  .profile-page .pc-5 b,
+  .profile-page .pc-7 b {
+    max-width: 100%;
+    font-size: 15px;
+    line-height: 1.2;
+    letter-spacing: 0;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  .profile-page .profile-card span {
+    font-size: 8px;
+  }
+
+  .profile-page .pc-5,
+  .profile-page .pc-7 {
+    grid-column: 1 / -1;
+  }
+
+  .edu-planet {
+    position: relative;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    display: block;
+    width: min(66vw, 260px);
+    margin: 16px auto;
+  }
+
+  .edu-card,
+  .education-database,
+  .award-list,
+  .mission-cards,
+  .campus-cards,
+  .commander-card,
+  .project-galaxy,
+  .core-strip {
+    position: relative;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 12px 0 0;
+  }
+
+  .edu-card,
+  .education-database,
+  .commander-card {
+    padding: 18px;
+  }
+
+  .skill-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-card {
+    min-height: 170px;
+    padding: 20px;
+  }
+
+  .award-list,
+  .mission-cards,
+  .campus-cards,
+  .project-galaxy {
+    display: grid;
+    gap: 10px;
+  }
+
+  .award-card,
+  .mission-card,
+  .campus-card {
+    min-height: 0;
+    padding: 17px 15px;
+  }
+
+  .mission-card h3,
+  .campus-card h3 {
+    font-size: 21px;
+  }
+
+  .task-list li {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .project-orbit {
+    position: relative;
+    width: 100%;
+    min-height: 320px;
+  }
+
+  .project-galaxy {
+    grid-template-columns: 1fr;
+  }
+
+  .core-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-title-block h1 {
+    font-size: 39px;
+  }
+
+  .hero-copy p {
+    font-size: 11px;
+  }
+
+  .hero-astronaut-zone {
+    right: -28px;
+    width: 205px;
+  }
+
+  .hero-page .alien-assistant,
+  .alien-assistant {
+    width: 100px;
+  }
+}
+
 /* Refined mission UI: tighter identity orbit, clean awards focal point and lighter navigation */
 .profile-page .profile-moon,
 .awards-page .awards-moon {
@@ -5121,5 +5608,53 @@ html {
   .campus-page .campus-cards {
     top: 12%;
     height: 74%;
+  }
+}
+
+/* Phone rendering guard: keep the first meaningful content visible without animation timing. */
+@media (max-width: 860px) {
+  .hero-page .page-content {
+    width: 100%;
+    height: calc(100svh - 140px);
+    min-height: calc(100svh - 140px);
+  }
+
+  .hero-title-block {
+    top: 20px;
+  }
+
+  .hero-page .alien-assistant,
+  .hero-astronaut-zone {
+    bottom: 0;
+  }
+
+  .hero-astronaut-zone {
+    right: 4px;
+    width: 200px;
+    height: 270px;
+  }
+
+  .hero-moon-left,
+  .hero-moon-right {
+    bottom: -38px;
+  }
+
+  .space-page [data-rise],
+  .hero-title-block,
+  .hero-title-block h1,
+  .hero-copy,
+  .hero-page .alien-assistant,
+  .hero-astronaut-zone,
+  .space-page .section-intro {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .hero-title-block,
+  .hero-page .alien-assistant,
+  .hero-astronaut-zone,
+  .hero-moon-left,
+  .hero-moon-right {
+    transform: none !important;
   }
 }
